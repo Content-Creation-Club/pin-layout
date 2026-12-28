@@ -18,7 +18,6 @@
     <application
         android:name=".PinLayoutApplication"
         android:allowBackup="false"
-        android:defaultToDeviceProtectedStorage="true"
         android:directBootAware="true"
         android:label="PIN Layout"
         android:persistent="true">

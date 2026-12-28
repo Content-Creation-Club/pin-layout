@@ -81,7 +81,7 @@ public final class PinLayoutPlugin implements OverlayPlugin {
                     res.getIdentifier("pin_udfps_icon_size", "dimen", SYSTEMUI));
             mBottomMargin = res.getDimensionPixelSize(
                     res.getIdentifier("pin_udfps_bottom_margin", "dimen", SYSTEMUI));
-        } catch (PackageManager.NameNotFoundException | Resources.NotFoundException e) {
+        } catch (PackageManager.NameNotFoundException e) {
             mIconId = View.NO_ID;
             Log.e("PinLayoutPlugin", "Cannot read PIN geometry", e);
             return;

@@ -24,7 +24,6 @@ import android.hardware.fingerprint.FingerprintManager;
 import android.hardware.fingerprint.FingerprintSensorPropertiesInternal;
 import android.hardware.fingerprint.IFingerprintAuthenticatorsRegisteredCallback;
 import android.os.UserHandle;
-import android.util.Log;
 import android.util.SparseArrayMap;
 import android.util.SparseBooleanArray;
 
@@ -34,7 +33,6 @@ import java.util.List;
 
 /** Reserve the sensor area according to keyguard eligibility, not HAL listening state. */
 final class PinLayoutController extends LockPatternUtils.StrongAuthTracker {
-    private static final String TAG = "PinLayoutController";
     private static final String LOW_OVERLAY = "me.sandai.overlay.pinlayout.low";
 
     private final Context mContext;
@@ -140,16 +138,9 @@ final class PinLayoutController extends LockPatternUtils.StrongAuthTracker {
         UserHandle user = UserHandle.of(userId);
         OverlayManager overlays = mContext.getSystemService(OverlayManager.class);
         OverlayInfo info = overlays.getOverlayInfo(LOW_OVERLAY, user);
-        if (info == null) {
-            Log.e(TAG, "Missing PIN overlay for user " + userId);
-            return;
-        }
+        if (info == null) return;
         boolean low = !canUseUdfps(userId);
         if (info.state == (low ? OverlayInfo.STATE_ENABLED : OverlayInfo.STATE_DISABLED)) return;
-        try {
-            overlays.setEnabled(LOW_OVERLAY, low, user);
-        } catch (IllegalStateException | SecurityException e) {
-            Log.e(TAG, "Cannot set PIN overlay for user " + userId, e);
-        }
+        overlays.setEnabled(LOW_OVERLAY, low, user);
     }
 }

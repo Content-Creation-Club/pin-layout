@@ -9,7 +9,6 @@ license {
     name: "pin-layout-license",
     license_kinds: ["SPDX-license-identifier-Apache-2.0"],
     license_text: ["LICENSE"],
-    visibility: [":__subpackages__"],
 }
 
 android_app {
@@ -21,14 +20,13 @@ android_app {
     },
     platform_apis: true,
     certificate: "platform",
-    privileged: true,
     system_ext_specific: true,
 }
 
-prebuilt_etc {
-    name: "privapp-permissions-pin-layout",
-    src: "privapp-permissions-pin-layout.xml",
-    filename_from_src: true,
-    sub_dir: "permissions",
+runtime_resource_overlay {
+    name: "PinLayoutLowOverlay",
+    manifest: "overlay-low/AndroidManifest.xml",
+    resource_dirs: ["overlay-low/res"],
+    certificate: "platform",
     system_ext_specific: true,
 }
